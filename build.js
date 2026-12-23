@@ -202,7 +202,7 @@ ${body}
 </div>
 <footer><div class="wrap">
   <p>${SITE.name} — ${SITE.tagline}</p>
-  <p style="margin-top:6px;"><a href="/submit-tool/">Submit a tool</a> · <a href="/for-vendors/">Advertise</a> · <a href="/disclosure/">Editorial &amp; affiliate disclosure</a></p>
+  <p style="margin-top:6px;"><a href="/submit-tool/">Submit a tool</a> · <a href="/for-vendors/">Advertise</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
   <p style="margin-top:6px;">© ${new Date().getFullYear()} fintechai.directory · Independently curated.</p>
 </div></footer>
 <script>
@@ -574,11 +574,50 @@ out('disclosure/index.html', layout({
   </div></div>`,
 }));
 
+// Privacy Policy
+out('privacy/index.html', layout({
+  title: `Privacy Policy | ${SITE.name}`,
+  desc: 'Privacy policy for FintechAI Directory, including analytics, newsletter subscriptions, and vendor submissions.',
+  canonical: `${SITE.domain}/privacy/`,
+  body: `<div class="wrap"><div class="section" style="max-width:760px;">
+    <h2>Privacy Policy</h2>
+    <p style="margin:14px 0;color:var(--text2);">Last updated: ${new Date().toISOString().slice(0, 10)}</p>
+    <p style="margin:14px 0;color:var(--text2);">FintechAI Directory (${SITE.domain}) respects your privacy and collects only the minimum information needed to operate this directory.</p>
+    <h3 style="margin:20px 0 8px;">1. Analytics</h3>
+    <p style="color:var(--text2);">We use Google Analytics 4 (with IP anonymization enabled) and Vercel Web Analytics to understand aggregate page views, searches, and outbound link clicks.</p>
+    <h3 style="margin:20px 0 8px;">2. Newsletter &amp; Submissions</h3>
+    <p style="color:var(--text2);">If you subscribe to updates via Buttondown or submit a tool/inquiry by email, we use your email address solely to deliver requested updates or process your listing request. We do not sell or rent email addresses.</p>
+    <h3 style="margin:20px 0 8px;">3. Payments</h3>
+    <p style="color:var(--text2);">Paid listings are processed through third-party Merchant of Record / payment providers (such as Creem). We do not store credit card numbers on our servers.</p>
+    <h3 style="margin:20px 0 8px;">4. Contact</h3>
+    <p style="color:var(--text2);">For privacy or data removal requests, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+  </div></div>`,
+}));
+
+// Terms of Service & Refund Policy
+out('terms/index.html', layout({
+  title: `Terms of Service &amp; Refund Policy | ${SITE.name}`,
+  desc: 'Terms of service, editorial independence, and refund policy for FintechAI Directory listings.',
+  canonical: `${SITE.domain}/terms/`,
+  body: `<div class="wrap"><div class="section" style="max-width:760px;">
+    <h2>Terms of Service</h2>
+    <p style="margin:14px 0;color:var(--text2);">Last updated: ${new Date().toISOString().slice(0, 10)}</p>
+    <h3 style="margin:20px 0 8px;">1. Informational Purpose</h3>
+    <p style="color:var(--text2);">Content on ${SITE.name} is provided for general product discovery and informational purposes only. It does not constitute financial, investment, tax, or legal advice.</p>
+    <h3 style="margin:20px 0 8px;">2. Paid Directory Listings</h3>
+    <p style="color:var(--text2);">Fast-Track ($49 one-time) and Featured ($149 / 30 days) options cover priority directory processing or a labeled Sponsored placement slot only. We do not guarantee traffic, clicks, leads, conversions, SEO rankings, or positive reviews.</p>
+    <h3 style="margin:20px 0 8px;">3. Refund Policy</h3>
+    <p style="color:var(--text2);">If a submitted product does not fit finance AI workflows and is declined prior to publication, we issue a full refund. Once a Fast-Track listing is published or a 30-day Featured placement is activated, fees are non-refundable.</p>
+    <h3 style="margin:20px 0 8px;">4. Contact &amp; Support</h3>
+    <p style="color:var(--text2);">Support and billing questions: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+  </div></div>`,
+}));
+
 // 404
 out('404.html', layout({ title: 'Page Not Found', desc: 'Page not found', canonical: SITE.domain, body: `<div class="wrap"><div class="section" style="text-align:center;padding:80px 0;"><h2>404 — Page Not Found</h2><p style="margin-top:10px;"><a href="/">← Back to the directory</a></p></div></div>` }));
 
 // sitemap + robots
-const urls = [`${SITE.domain}/`, `${SITE.domain}/about/`, `${SITE.domain}/for-vendors/`, `${SITE.domain}/submit-tool/`, `${SITE.domain}/disclosure/`,
+const urls = [`${SITE.domain}/`, `${SITE.domain}/about/`, `${SITE.domain}/for-vendors/`, `${SITE.domain}/submit-tool/`, `${SITE.domain}/disclosure/`, `${SITE.domain}/privacy/`, `${SITE.domain}/terms/`,
   `${SITE.domain}/tool/`,
   `${SITE.domain}/reviews/trendspider/`,
   `${SITE.domain}/reviews/keeper/`,
