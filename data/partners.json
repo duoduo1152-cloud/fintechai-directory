@@ -16,5 +16,14 @@
     "featured": false,
     "disclosure": "We may earn a commission if you start a free trial through this link, at no additional cost to you.",
     "risk_notice": "Tax results depend on individual circumstances. Verify deductions and filing decisions with a qualified tax professional."
+  },
+  "danelfin": {
+    "status": "active",
+    "relationship": "affiliate",
+    "destination_url": "https://danelfin.com/?ref=mjzimgn&utm_source=devonwang&utm_campaign=Danelfin+Affiliate+Program",
+    "label": "Affiliate link",
+    "featured": false,
+    "disclosure": "We may earn a commission if you subscribe through this link, at no additional cost to you.",
+    "risk_notice": "Investing involves risk. AI scores and historical probabilities are informational only and do not guarantee future performance."
   }
 }
