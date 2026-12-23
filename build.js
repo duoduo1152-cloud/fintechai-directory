@@ -303,6 +303,7 @@ out('index.html', layout({
   </div>
   <div class="section"><h2>Buying Guides</h2>
     <p style="margin:12px 0;"><a href="/reviews/trendspider/">TrendSpider review: features, costs and workflow fit →</a></p>
+    <p style="margin:12px 0;"><a href="/reviews/danelfin/">Danelfin review: AI stock scoring, plans and limits →</a></p>
     <p style="margin:12px 0;"><a href="/reviews/keeper/">Keeper Tax review: US freelancer plans and filing limits →</a></p>
     <div class="grid">${guides.map(g => `<a class="card" href="/best-ai-for/${g.slug}/" style="display:block;color:inherit;text-decoration:none;"><h3>${esc(g.title)}</h3><p>${esc(g.intro.slice(0, 120))}…</p><span class="badge">Guide · Updated ${esc(g.updated)}</span></a>`).join('')}</div>
   </div>
@@ -343,7 +344,8 @@ for (const c of categories) {
 <p class="breadcrumb"><a href="/">Home</a> › ${esc(c.name)}</p>
 <div class="section"><h2>AI Tools for ${esc(c.name)}</h2>
 <p style="color:var(--text2);font-size:14.5px;margin-bottom:20px;">${c.tools.length} tools in this category, curated for finance professionals.</p>
-${c.tools.some(t => t.slug === 'trendspider') ? '<p style="margin-bottom:20px;"><a href="/reviews/trendspider/">Read our TrendSpider buying review →</a></p>' : ''}
+${c.tools.some(t => t.slug === 'trendspider') ? '<p style="margin-bottom:10px;"><a href="/reviews/trendspider/">Read our TrendSpider buying review →</a></p>' : ''}
+${c.tools.some(t => t.slug === 'danelfin') ? '<p style="margin-bottom:20px;"><a href="/reviews/danelfin/">Read our Danelfin AI stock-scoring review →</a></p>' : ''}
 ${c.tools.some(t => t.slug === 'keeper') ? '<p style="margin-bottom:20px;"><a href="/reviews/keeper/">Read our Keeper Tax buying review →</a></p>' : ''}
 <div class="grid">${sortFeatured(c.tools).map(toolCard).join('\n')}</div></div></div>`,
   }));
@@ -354,7 +356,7 @@ out('tool/index.html', layout({
   title: `All Finance AI Tools by Category | ${SITE.name}`,
   desc: 'Browse the finance AI tool directory by workflow: research, trading, tax, financial planning, compliance and more.',
   canonical: `${SITE.domain}/tool/`,
-  body: `<div class="wrap"><div class="section"><p class="breadcrumb"><a href="/">Home</a> › All tools</p><h1>All finance AI tools</h1><p style="margin:16px 0;color:var(--text2);">Browse ${tools.length} products across ${categories.length} finance workflows. Open a profile for product details and relevant alternatives.</p><div class="catlist">${categories.map(c => `<a href="/category/${c.slug}/">${esc(c.name)} (${c.tools.length})</a>`).join('')}</div><p style="margin:18px 0;"><a href="/reviews/trendspider/">TrendSpider buying review</a> · <a href="/reviews/keeper/">Keeper Tax buying review</a></p><div class="grid">${tools.map(toolCard).join('\n')}</div></div></div>`,
+  body: `<div class="wrap"><div class="section"><p class="breadcrumb"><a href="/">Home</a> › All tools</p><h1>All finance AI tools</h1><p style="margin:16px 0;color:var(--text2);">Browse ${tools.length} products across ${categories.length} finance workflows. Open a profile for product details and relevant alternatives.</p><div class="catlist">${categories.map(c => `<a href="/category/${c.slug}/">${esc(c.name)} (${c.tools.length})</a>`).join('')}</div><p style="margin:18px 0;"><a href="/reviews/trendspider/">TrendSpider buying review</a> · <a href="/reviews/danelfin/">Danelfin review</a> · <a href="/reviews/keeper/">Keeper Tax buying review</a></p><div class="grid">${tools.map(toolCard).join('\n')}</div></div></div>`,
 }));
 
 // Tool pages
@@ -376,6 +378,7 @@ for (const t of tools) {
   </div>
   <table class="meta-table">
     ${t.slug === 'trendspider' ? '<tr><td>Buying review</td><td><a href="/reviews/trendspider/">Features, costs, limits and evaluation checklist</a></td></tr>' : ''}
+    ${t.slug === 'danelfin' ? '<tr><td>Buying review</td><td><a href="/reviews/danelfin/">AI Score methodology, Free/Plus/Pro/Elite plans and limits</a></td></tr>' : ''}
     ${t.slug === 'keeper' ? '<tr><td>Buying review</td><td><a href="/reviews/keeper/">US freelancer plans, pricing and filing limits</a></td></tr>' : ''}
     <tr><td>Category</td><td><a href="/category/${t.catSlug}/">${esc(t.category)}</a></td></tr>
     <tr><td>Pricing</td><td>${esc(t.pricing)}</td></tr>
@@ -462,6 +465,38 @@ out('reviews/trendspider/index.html', layout({
     <p>Our recommendation is to evaluate workflow fit before paying for additional capacity. This review does not establish profitability. Trading can result in loss of principal.</p>
     <p style="margin:24px 0;"><a class="btn" href="${esc(trendCommercial.url)}" target="_blank" rel="noopener nofollow sponsored" data-track="outbound_tool_click" data-tool-name="TrendSpider" data-category="Trading &amp; Quant" data-placement="review_verdict" data-commercial-type="affiliate">Explore TrendSpider — affiliate link</a></p>
     <p><a href="/tool/trendspider/">TrendSpider directory profile</a> · <a href="/category/trading-quant/">Browse trading tools</a></p>
+  </article></div>`,
+}));
+
+const danelfin = toolBySlug.danelfin;
+const danelfinCommercial = commercialMeta(danelfin);
+out('reviews/danelfin/index.html', layout({
+  title: `Danelfin Review: AI Stock Scoring, Plans & Limits | ${SITE.name}`,
+  desc: 'A documentation-based Danelfin review covering its 1-10 AI Score, Explainable AI signals, Free/Plus/Pro/Elite plans, and evaluation checklist.',
+  canonical: `${SITE.domain}/reviews/danelfin/`,
+  body: `<div class="wrap"><article class="section" style="max-width:760px;">
+    <p class="breadcrumb"><a href="/">Home</a> › <a href="/category/trading-quant/">Trading &amp; Quant</a> › Danelfin review</p>
+    <h1>Danelfin review: is AI stock scoring useful for your research?</h1>
+    <p style="color:var(--text2);margin:16px 0;">Sources checked December 23, 2026. This is a documentation-based assessment, not a live portfolio audit. We have not verified realized alpha, execution slippage, or future market outperformance.</p>
+    <p class="trust-note">Affiliate disclosure: ${esc(danelfinCommercial.disclosure)} <a href="/disclosure/">Editorial policy</a>.</p>
+    <h2 style="margin-top:26px;">Quick assessment</h2>
+    <p>Worth shortlisting if you want a systematic, explainable 1–10 ranking layer to screen US or European stocks and ETFs before doing your own fundamental due diligence. Our assessment: it is a research and idea-generation screener, not an automated trading bot or personalized financial advisor.</p>
+    <h2 style="margin-top:26px;">How Danelfin's AI Score works</h2>
+    <p>Danelfin assigns stocks and ETFs an AI Score from 1 to 10 based on hundreds of daily technical, fundamental, and sentiment indicators. According to <a href="https://danelfin.com/" rel="noopener" target="_blank">Danelfin's official documentation</a>, the score estimates the probability of outperforming a benchmark (such as the S&amp;P 500 for US stocks or STOXX Europe 600 for European stocks) over the next three months, with explainable alpha signals showing which factors drove the rating.</p>
+    <table class="meta-table"><tr><th>Plan</th><th>Reported annual-billing price</th><th>Key scope &amp; limits</th></tr>
+      <tr><td>Free</td><td>$0</td><td>10 stock/ETF reports per month, 1 portfolio (up to 5 holdings), limited AI signal explainability, top 2 trade ideas</td></tr>
+      <tr><td>Plus</td><td>$22/mo (billed annually)</td><td>Unlimited stock/ETF reports and rankings, full AI Score alpha signals, top 25 screener &amp; trade ideas, daily portfolio alerts</td></tr>
+      <tr><td>Pro</td><td>$59/mo (billed annually)</td><td>Buy/Hold/Sell trading parameters, CSV export, up to 10 portfolios (50 holdings each), unlimited long trade ideas &amp; screener</td></tr>
+      <tr><td>Elite</td><td>$134/mo (billed annually)</td><td>Unlimited short trade ideas, API access (10,000 calls/mo), unlimited portfolios, historical daily AI Scores since 2017 on request</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--text2);margin-top:8px;">Note: Monthly billing is higher than annual billing; confirm current pricing and standalone API tiers on <a href="https://danelfin.com/pricing" rel="noopener" target="_blank">Danelfin's live pricing page</a> before subscribing.</p>
+    <h2 style="margin-top:26px;">Danelfin vs. TrendSpider: which fits your workflow?</h2>
+    <p>Both tools serve active market participants, but they solve different problems. <b>Danelfin</b> focuses on probabilistic stock/ETF ranking and multi-factor screening (fundamental + technical + sentiment). <a href="/reviews/trendspider/"><b>TrendSpider</b></a> focuses on technical charting, multi-timeframe pattern scanning, rule backtesting, and webhook-driven trading bots. If you pick stocks on fundamentals and factor scores, start with Danelfin; if you trade chart setups and automated technical rules, evaluate TrendSpider.</p>
+    <h2 style="margin-top:26px;">A practical evaluation checklist</h2>
+    <ol style="padding-left:24px;margin:16px 0;"><li>Start on the Free tier to inspect how AI Score alpha signals explain 5–10 tickers you already follow.</li><li>Check whether your universe (US vs. European equities/ETFs) is covered.</li><li>Decide if you actually need CSV export or Buy/Hold/Sell parameters (Pro) versus basic full-signal screening (Plus).</li><li>Compare annual vs. monthly billing and note the renewal date before upgrading.</li></ol>
+    <p>Historical outperformance probabilities do not guarantee future returns. Investing in equities and ETFs involves risk, including loss of principal.</p>
+    <p style="margin:24px 0;"><a class="btn" href="${esc(danelfinCommercial.url)}" target="_blank" rel="noopener nofollow sponsored" data-track="outbound_tool_click" data-tool-name="Danelfin" data-category="Trading &amp; Quant" data-placement="review_verdict" data-commercial-type="affiliate">Explore Danelfin — affiliate link</a></p>
+    <p><a href="/tool/danelfin/">Danelfin directory profile</a> · <a href="/category/trading-quant/">Browse trading tools</a></p>
   </article></div>`,
 }));
 
@@ -552,7 +587,7 @@ out('submit-tool/index.html', layout({
     <p style="color:var(--text2);margin:12px 0 22px;">Free submissions are reviewed in batches (typically 4–8 weeks) with no guarantee of inclusion or timeline. Need faster turnaround? See our <a href="/for-vendors/">$49 Fast-Track option</a>.</p>
     <div class="card"><h3>Required product details</h3><ul class="feature-list"><li>Product name and official URL</li><li>Category and pricing model</li><li>One-sentence factual description</li><li>Target finance users</li><li>Company email (required for claiming an existing listing)</li></ul>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
-      <a class="btn" style="background:var(--text);" href="${mailto('Tool submission / listing claim', 'Submission type: New tool / Claim existing listing\nProduct name:\nProduct URL:\nCategory:\nPricing model:\nOne-sentence description:\nTarget users:\nCompany email:\n')}" data-commercial-action="tool_submission" data-offer="free_editorial">Submit free (4–8 week queue)</a>
+      <a class="btn" style="background:var(--text);" href="https://tally.so/r/jex7qY" target="_blank" rel="noopener" data-commercial-action="tool_submission" data-offer="free_editorial">Submit free via Tally (4–8 week queue)</a>
       <a class="btn" href="/for-vendors/" data-commercial-action="view_vendor_offers" data-offer="submit_page_fast_track">Fast-Track in 48h ($49) →</a>
     </div></div>
     <p class="trust-note">Submitting does not guarantee inclusion, placement, traffic, or a positive review.</p>
@@ -620,6 +655,7 @@ out('404.html', layout({ title: 'Page Not Found', desc: 'Page not found', canoni
 const urls = [`${SITE.domain}/`, `${SITE.domain}/about/`, `${SITE.domain}/for-vendors/`, `${SITE.domain}/submit-tool/`, `${SITE.domain}/disclosure/`, `${SITE.domain}/privacy/`, `${SITE.domain}/terms/`,
   `${SITE.domain}/tool/`,
   `${SITE.domain}/reviews/trendspider/`,
+  `${SITE.domain}/reviews/danelfin/`,
   `${SITE.domain}/reviews/keeper/`,
   ...guides.map(g => `${SITE.domain}/best-ai-for/${g.slug}/`),
   ...categories.map(c => `${SITE.domain}/category/${c.slug}/`),
