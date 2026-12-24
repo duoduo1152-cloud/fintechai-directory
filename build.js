@@ -100,6 +100,7 @@ function layout({ title, desc, canonical, body, schema }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="waffo-verify" content="e209135cc2ec570b09d5214ca834c539">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
