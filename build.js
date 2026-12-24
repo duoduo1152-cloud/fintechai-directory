@@ -189,7 +189,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;margin-top:40px;font-si
 <body>
 <header><div class="wrap">
   <a class="logo" href="/">Fintech<span>AI</span>.directory</a>
-  <nav><a href="/">Home</a><a href="/#categories">Categories</a><a href="/about/">About</a><a class="nav-commercial" href="/for-vendors/">For vendors</a></nav>
+  <nav><a href="/">Home</a><a href="/#categories">Categories</a><a href="/about/">About</a><a class="nav-commercial" href="/pricing/">Pricing</a></nav>
 </div></header>
 ${body}
 <div style="background:#0f2a52;color:#fff;padding:40px 20px;text-align:center;">
@@ -202,7 +202,7 @@ ${body}
 </div>
 <footer><div class="wrap">
   <p>${SITE.name} — ${SITE.tagline}</p>
-  <p style="margin-top:6px;"><a href="/submit-tool/">Submit a tool</a> · <a href="/for-vendors/">Advertise</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · Support: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+  <p style="margin-top:6px;"><a href="/submit-tool/">Submit a tool</a> · <a href="/pricing/">Pricing</a> · <a href="/for-vendors/">For vendors</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · Support: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
   <p style="margin-top:6px;">© ${new Date().getFullYear()} fintechai.directory · Independently curated.</p>
 </div></footer>
 <script>
@@ -308,8 +308,8 @@ out('index.html', layout({
     <div class="grid">${guides.map(g => `<a class="card" href="/best-ai-for/${g.slug}/" style="display:block;color:inherit;text-decoration:none;"><h3>${esc(g.title)}</h3><p>${esc(g.intro.slice(0, 120))}…</p><span class="badge">Guide · Updated ${esc(g.updated)}</span></a>`).join('')}</div>
   </div>
   <div class="claim-box">
-    <div><p class="eyebrow">For fintech AI companies</p><h2 style="font-size:18px;margin:0 0 4px;">Reach finance teams actively comparing tools</h2><p style="font-size:13.5px;color:var(--text2);">Submit, claim or feature your product with transparent launch pricing.</p></div>
-    <a class="btn" href="/for-vendors/" data-commercial-action="view_vendor_offers" data-offer="homepage_vendor_cta">View vendor options</a>
+    <div><p class="eyebrow">Directory Listing &amp; Sponsorship Pricing</p><h2 style="font-size:18px;margin:0 0 4px;">List or feature your finance AI product</h2><p style="font-size:13.5px;color:var(--text2);">Free queued listing: <b>$0</b> (4–8 weeks) · Fast-Track 48h listing: <b>$49</b> one-time · Featured category &amp; homepage placement: <b>$149</b> / 30 days.</p></div>
+    <a class="btn" href="/pricing/" data-commercial-action="view_vendor_offers" data-offer="homepage_vendor_cta">View pricing</a>
   </div>
   <div class="section"><h2>All Tools</h2><div class="grid" id="grid">${sortFeatured(tools).map(toolCard).join('\n')}</div></div>
 </div>
@@ -547,12 +547,7 @@ const FEATURED_URL = (process.env.FEATURED_CHECKOUT_URL || '').trim();
 const fastTrackHref = FAST_TRACK_URL || mailto('Fast-Track Listing — $49 one-time', 'Product name:\nProduct URL:\nCategory:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
 const featuredHref = FEATURED_URL || mailto('Featured Placement — $149 / 30 days', 'Product name:\nProduct URL:\nPreferred category:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
 
-out('for-vendors/index.html', layout({
-  title: `Submit & Feature Your Product — ${SITE.name}`,
-  desc: 'Standardized, self-serve listing options for finance AI tools. Transparent pricing, automatic expiration, and no traffic or ranking guarantees.',
-  canonical: `${SITE.domain}/for-vendors/`,
-  schema: { '@context': 'https://schema.org', '@type': 'Service', name: 'FintechAI Directory standardized listings', provider: { '@type': 'Organization', name: SITE.name }, areaServed: 'Worldwide' },
-  body: `<div class="commercial-hero"><div class="wrap">
+const vendorPricingBody = `<div class="commercial-hero"><div class="wrap">
     <p class="eyebrow">For fintech AI companies</p>
     <h1>Standardized directory listings for finance AI tools</h1>
     <p>Choose between free queued review, a one-time fast-track listing, or a 30-day sponsored category placement. Fixed scope, no sales calls, and no ongoing commitments.</p>
@@ -574,7 +569,22 @@ out('for-vendors/index.html', layout({
     <div class="card"><h3>Can we pay to change your verdict or buy a custom review?</h3><p>No. Paid options only cover priority queue review or a labeled Sponsored placement. We do not sell custom articles, positive reviews, or ranking manipulation.</p></div>
     <div class="card" style="margin-top:12px;"><h3>Do you guarantee traffic, clicks, or SEO results?</h3><p>No. You are paying strictly for priority processing or a labeled 30-day placement slot. You can append your own UTM parameters to track clicks in your own analytics.</p></div>
     <div class="card" style="margin-top:12px;"><h3>Do you provide end-of-campaign reports?</h3><p>No. To keep pricing simple and self-serve, no manual reporting or account management is included.</p></div>
-  </div></div>`,
+  </div></div>`;
+
+out('pricing/index.html', layout({
+  title: `Pricing — Directory Listings & Sponsorships | ${SITE.name}`,
+  desc: 'Transparent pricing for FintechAI Directory: $0 free queued listing, $49 one-time Fast-Track listing, and $149 30-day Featured placement.',
+  canonical: `${SITE.domain}/pricing/`,
+  schema: { '@context': 'https://schema.org', '@type': 'Service', name: 'FintechAI Directory standardized listings', provider: { '@type': 'Organization', name: SITE.name }, areaServed: 'Worldwide' },
+  body: vendorPricingBody,
+}));
+
+out('for-vendors/index.html', layout({
+  title: `Submit & Feature Your Product — ${SITE.name}`,
+  desc: 'Standardized, self-serve listing options for finance AI tools. Transparent pricing, automatic expiration, and no traffic or ranking guarantees.',
+  canonical: `${SITE.domain}/pricing/`,
+  schema: { '@context': 'https://schema.org', '@type': 'Service', name: 'FintechAI Directory standardized listings', provider: { '@type': 'Organization', name: SITE.name }, areaServed: 'Worldwide' },
+  body: vendorPricingBody,
 }));
 
 // Free submission funnel
@@ -654,7 +664,7 @@ out('terms/index.html', layout({
 out('404.html', layout({ title: 'Page Not Found', desc: 'Page not found', canonical: SITE.domain, body: `<div class="wrap"><div class="section" style="text-align:center;padding:80px 0;"><h2>404 — Page Not Found</h2><p style="margin-top:10px;"><a href="/">← Back to the directory</a></p></div></div>` }));
 
 // sitemap + robots
-const urls = [`${SITE.domain}/`, `${SITE.domain}/about/`, `${SITE.domain}/for-vendors/`, `${SITE.domain}/submit-tool/`, `${SITE.domain}/disclosure/`, `${SITE.domain}/privacy/`, `${SITE.domain}/terms/`,
+const urls = [`${SITE.domain}/`, `${SITE.domain}/about/`, `${SITE.domain}/pricing/`, `${SITE.domain}/for-vendors/`, `${SITE.domain}/submit-tool/`, `${SITE.domain}/disclosure/`, `${SITE.domain}/privacy/`, `${SITE.domain}/terms/`,
   `${SITE.domain}/tool/`,
   `${SITE.domain}/reviews/trendspider/`,
   `${SITE.domain}/reviews/danelfin/`,
