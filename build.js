@@ -202,7 +202,7 @@ ${body}
 </div>
 <footer><div class="wrap">
   <p>${SITE.name} — ${SITE.tagline}</p>
-  <p style="margin-top:6px;"><a href="/submit-tool/">Submit a tool</a> · <a href="/for-vendors/">Advertise</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+  <p style="margin-top:6px;"><a href="/submit-tool/">Submit a tool</a> · <a href="/for-vendors/">Advertise</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · Support: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
   <p style="margin-top:6px;">© ${new Date().getFullYear()} fintechai.directory · Independently curated.</p>
 </div></footer>
 <script>
@@ -623,7 +623,7 @@ out('privacy/index.html', layout({
     <h3 style="margin:20px 0 8px;">2. Newsletter &amp; Submissions</h3>
     <p style="color:var(--text2);">If you subscribe to updates via Buttondown or submit a tool/inquiry by email, we use your email address solely to deliver requested updates or process your listing request. We do not sell or rent email addresses.</p>
     <h3 style="margin:20px 0 8px;">3. Payments</h3>
-    <p style="color:var(--text2);">Paid listings are processed through third-party Merchant of Record / payment providers (such as Creem). We do not store credit card numbers on our servers.</p>
+    <p style="color:var(--text2);">Paid listings are processed through third-party payment providers. We do not store credit card numbers on our servers.</p>
     <h3 style="margin:20px 0 8px;">4. Contact</h3>
     <p style="color:var(--text2);">For privacy or data removal requests, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
   </div></div>`,
@@ -643,7 +643,9 @@ out('terms/index.html', layout({
     <p style="color:var(--text2);">Fast-Track ($49 one-time) and Featured ($149 / 30 days) options cover priority directory processing or a labeled Sponsored placement slot only. We do not guarantee traffic, clicks, leads, conversions, SEO rankings, or positive reviews.</p>
     <h3 style="margin:20px 0 8px;">3. Refund Policy</h3>
     <p style="color:var(--text2);">If a submitted product does not fit finance AI workflows and is declined prior to publication, we issue a full refund. Once a Fast-Track listing is published or a 30-day Featured placement is activated, fees are non-refundable.</p>
-    <h3 style="margin:20px 0 8px;">4. Contact &amp; Support</h3>
+    <h3 style="margin:20px 0 8px;">4. Breach, Suspension &amp; Termination</h3>
+    <p style="color:var(--text2);">Users and vendors must not submit false, misleading, fraudulent, or infringing product information, abuse paid or featured placements, or distribute unlawful or harmful content. If you breach these Terms, ${SITE.name} reserves the right to immediately remove or delist the submitted content, revoke featured or sponsored placement eligibility, and suspend or terminate access to our services without prior notice. Fees already paid for activated listings or placements will not be refunded upon termination for breach.</p>
+    <h3 style="margin:20px 0 8px;">5. Contact &amp; Support</h3>
     <p style="color:var(--text2);">Support and billing questions: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
   </div></div>`,
 }));
