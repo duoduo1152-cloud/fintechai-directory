@@ -543,8 +543,8 @@ out('about/index.html', layout({
 }));
 
 // Vendor monetization page (self-serve, standardized, zero guarantees)
-const FAST_TRACK_URL = (process.env.FAST_TRACK_CHECKOUT_URL || '').trim();
-const FEATURED_URL = (process.env.FEATURED_CHECKOUT_URL || '').trim();
+const FAST_TRACK_URL = (process.env.FAST_TRACK_CHECKOUT_URL || 'https://pancake.waffo.ai/store/fintechai-directory-w1fcjat7/product/PROD_29zU8bYiNdlFcZPhT9QlZZ?type=onetime&currency=USD').trim();
+const FEATURED_URL = (process.env.FEATURED_CHECKOUT_URL || 'https://pancake.waffo.ai/store/fintechai-directory-w1fcjat7/product/PROD_2gnoHULPf6tqQO3Ex215vK?type=onetime&currency=USD').trim();
 const fastTrackHref = FAST_TRACK_URL || mailto('Fast-Track Listing — $49 one-time', 'Product name:\nProduct URL:\nCategory:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
 const featuredHref = FEATURED_URL || mailto('Featured Placement — $149 / 30 days', 'Product name:\nProduct URL:\nPreferred category:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
 
