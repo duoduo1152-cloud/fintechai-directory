@@ -69,6 +69,7 @@ function commercialMeta(tool) {
       url: tool.url,
       type: 'organic',
       featured: false,
+      dofollow: false,
       label: '',
       disclosure: '',
       riskNotice: '',
@@ -78,10 +79,21 @@ function commercialMeta(tool) {
     url: partner.destination_url || tool.url,
     type: partner.relationship || 'organic',
     featured: partner.featured === true,
+    dofollow: partner.dofollow === true || partner.relationship === 'fast_track',
     label: partner.label || '',
     disclosure: partner.disclosure || '',
     riskNotice: partner.risk_notice || '',
   };
+}
+
+function linkRel(commercial, newTab = true) {
+  const parts = newTab ? ['noopener'] : [];
+  if (commercial.type === 'affiliate' || commercial.type === 'sponsored') {
+    parts.push('nofollow', 'sponsored');
+  } else if (!commercial.dofollow) {
+    parts.push('nofollow');
+  }
+  return parts.join(' ');
 }
 
 function sortFeatured(list) {
@@ -309,7 +321,7 @@ out('index.html', layout({
     <div class="grid">${guides.map(g => `<a class="card" href="/best-ai-for/${g.slug}/" style="display:block;color:inherit;text-decoration:none;"><h3>${esc(g.title)}</h3><p>${esc(g.intro.slice(0, 120))}…</p><span class="badge">Guide · Updated ${esc(g.updated)}</span></a>`).join('')}</div>
   </div>
   <div class="claim-box">
-    <div><p class="eyebrow">Directory Listing &amp; Sponsorship Pricing</p><h2 style="font-size:18px;margin:0 0 4px;">List or feature your finance AI product</h2><p style="font-size:13.5px;color:var(--text2);">Free queued listing: <b>$0</b> (4–8 weeks) · Fast-Track 48h listing: <b>$49</b> one-time · Featured category &amp; homepage placement: <b>$149</b> / 30 days.</p></div>
+    <div><p class="eyebrow">Directory Listing &amp; Sponsorship Pricing</p><h2 style="font-size:18px;margin:0 0 4px;">List or feature your finance AI product</h2><p style="font-size:13.5px;color:var(--text2);">Free queued listing: <b>$0</b> (6–12 weeks, limit 1/email) · Fast-Track 48h listing: <b>$29</b> one-time · Featured category &amp; homepage placement: <b>$99</b> / 30 days.</p></div>
     <a class="btn" href="/pricing/" data-commercial-action="view_vendor_offers" data-offer="homepage_vendor_cta">View pricing</a>
   </div>
   <div class="section"><h2>All Tools</h2><div class="grid" id="grid">${sortFeatured(tools).map(toolCard).join('\n')}</div></div>
@@ -375,7 +387,7 @@ for (const t of tools) {
   <div class="tool-head">
     <div><h2 style="font-size:26px;">${esc(t.name)}</h2>
     <p style="color:var(--text2);max-width:640px;margin-top:6px;">${esc(t.short_description)}</p></div>
-    <a class="btn" href="${esc(commercial.url)}" target="_blank" rel="noopener nofollow${commercial.type !== 'organic' ? ' sponsored' : ''}" data-track="outbound_tool_click" data-tool-name="${esc(t.name)}" data-category="${esc(t.category)}" data-placement="tool_header" data-commercial-type="${esc(commercial.type)}">Visit Website →</a>
+    <a class="btn" href="${esc(commercial.url)}" target="_blank" rel="${linkRel(commercial, true)}" data-track="outbound_tool_click" data-tool-name="${esc(t.name)}" data-category="${esc(t.category)}" data-placement="tool_header" data-commercial-type="${esc(commercial.type)}">Visit Website →</a>
   </div>
   <table class="meta-table">
     ${t.slug === 'trendspider' ? '<tr><td>Buying review</td><td><a href="/reviews/trendspider/">Features, costs, limits and evaluation checklist</a></td></tr>' : ''}
@@ -384,8 +396,9 @@ for (const t of tools) {
     <tr><td>Category</td><td><a href="/category/${t.catSlug}/">${esc(t.category)}</a></td></tr>
     <tr><td>Pricing</td><td>${esc(t.pricing)}</td></tr>
     <tr><td>Best for</td><td>${esc(t.target_users)}</td></tr>
-    <tr><td>Website</td><td><a href="${esc(commercial.url)}" rel="nofollow${commercial.type !== 'organic' ? ' sponsored' : ''}" data-track="outbound_tool_click" data-tool-name="${esc(t.name)}" data-category="${esc(t.category)}" data-placement="tool_table" data-commercial-type="${esc(commercial.type)}">${esc(t.url)}</a>${commercial.label ? ` <span class="badge">${esc(commercial.label)}</span>` : ''}</td></tr>
+    <tr><td>Website</td><td><a href="${esc(commercial.url)}"${linkRel(commercial, false) ? ` rel="${linkRel(commercial, false)}"` : ''} data-track="outbound_tool_click" data-tool-name="${esc(t.name)}" data-category="${esc(t.category)}" data-placement="tool_table" data-commercial-type="${esc(commercial.type)}">${esc(t.url)}</a>${commercial.label ? ` <span class="badge">${esc(commercial.label)}</span>` : ''}</td></tr>
   </table>
+  ${t.slug === 'fintool' ? `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:18px;margin:20px 0;"><p class="eyebrow" style="margin-bottom:4px;">Looking for an active alternative?</p><p style="font-size:14px;color:var(--text);">Fintool was acquired by Microsoft in 2026 and is no longer accepting new independent users. Compare active alternatives:</p><ul style="padding-left:20px;margin:10px 0 0;font-size:13.5px;"><li><a href="/best-ai-for/sec-filing-analysis/">Best AI Tools for SEC Filing &amp; Earnings Analysis (Guide) →</a></li><li><a href="/reviews/danelfin/">Danelfin Review: AI stock scoring (1–10) &amp; factor signals →</a></li><li><a href="/reviews/trendspider/">TrendSpider Review: automated technical scanning &amp; charting →</a></li></ul></div>` : ''}
   ${commercial.disclosure ? `<div class="trust-note"><b>Affiliate disclosure:</b> ${esc(commercial.disclosure)}${commercial.riskNotice ? `<br><b>Risk notice:</b> ${esc(commercial.riskNotice)}` : ''} <a href="/disclosure/">Learn how we handle affiliate links.</a></div>` : ''}
   <div class="claim-box">
     <div><p style="font-weight:700;">Represent ${esc(t.name)}?</p><p style="font-size:13px;color:var(--text2);">Claim this listing to correct product details, add a verified profile or discuss featured placement.</p></div>
@@ -423,6 +436,7 @@ for (const g of guides) {
     <p style="margin-top:10px;"><a class="btn" style="padding:7px 16px;font-size:13px;" href="${esc(commercial.url)}" target="_blank" rel="noopener nofollow${commercial.type !== 'organic' ? ' sponsored' : ''}" data-track="outbound_tool_click" data-tool-name="${esc(t.name)}" data-category="${esc(t.category)}" data-placement="guide_pick" data-commercial-type="${esc(commercial.type)}">Visit ${esc(t.name)} →</a> <a href="/tool/${t.slug}/" style="margin-left:12px;font-size:13px;">Details</a></p>
   </div>`; }).join('')}
   ${g.checklist ? `<h2 style="font-size:20px;margin-top:26px;">Run a small, repeatable evaluation</h2><ol style="padding-left:24px;margin:16px 0;">${g.checklist.map(item => `<li style="margin:10px 0;">${esc(item)}</li>`).join('')}</ol>` : ''}
+  ${g.slug === 'sec-filing-analysis' ? `<div class="card" style="margin:20px 0;border-color:#bfdbfe;background:#f8fafc;"><p class="eyebrow" style="margin-bottom:4px;">Self-serve stock screening &amp; charting alternatives</p><p style="font-size:13.5px;color:var(--text2);margin-bottom:10px;">If enterprise filing terminals are outside your budget, review these self-serve market research platforms:</p><p style="font-size:13.5px;"><a href="/reviews/danelfin/"><b>Danelfin review</b> — AI stock scoring (1–10) &amp; fundamental/sentiment signals →</a></p><p style="font-size:13.5px;margin-top:6px;"><a href="/reviews/trendspider/"><b>TrendSpider review</b> — automated charting, scanners &amp; backtesting →</a></p></div>` : ''}
   <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:18px;margin:24px 0;">
     <p style="font-weight:600;font-size:14.5px;">📬 Get guides like this in your inbox</p>
     <form action="https://buttondown.com/api/emails/embed-subscribe/fintechai" method="post" class="bd-form" data-newsletter-placement="guide_inline" style="display:flex;gap:8px;margin-top:10px;">
@@ -545,8 +559,8 @@ out('about/index.html', layout({
 // Vendor monetization page (self-serve, standardized, zero guarantees)
 const FAST_TRACK_URL = (process.env.FAST_TRACK_CHECKOUT_URL || 'https://pancake.waffo.ai/store/fintechai-directory-w1fcjat7/product/PROD_29zU8bYiNdlFcZPhT9QlZZ?type=onetime&currency=USD').trim();
 const FEATURED_URL = (process.env.FEATURED_CHECKOUT_URL || 'https://pancake.waffo.ai/store/fintechai-directory-w1fcjat7/product/PROD_2gnoHULPf6tqQO3Ex215vK?type=onetime&currency=USD').trim();
-const fastTrackHref = FAST_TRACK_URL || mailto('Fast-Track Listing — $49 one-time', 'Product name:\nProduct URL:\nCategory:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
-const featuredHref = FEATURED_URL || mailto('Featured Placement — $149 / 30 days', 'Product name:\nProduct URL:\nPreferred category:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
+const fastTrackHref = FAST_TRACK_URL || mailto('Fast-Track Listing — $29 one-time', 'Product name:\nProduct URL:\nCategory:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
+const featuredHref = FEATURED_URL || mailto('Featured Placement — $99 / 30 days', 'Product name:\nProduct URL:\nPreferred category:\nPricing model (Free / Freemium / Paid):\nOne-sentence description:\nTarget users:\n');
 
 const vendorPricingBody = `<div class="commercial-hero"><div class="wrap">
     <p class="eyebrow">For fintech AI companies</p>
@@ -558,9 +572,9 @@ const vendorPricingBody = `<div class="commercial-hero"><div class="wrap">
     <h2>Simple, standardized options</h2>
     <p style="color:var(--text2);max-width:720px;">Everything is standardized to keep editorial and directory operations lightweight. Submitted details are published using our standard directory template.</p>
     <div class="pricing-grid">
-      <div class="price-card"><p class="eyebrow">Free Queue</p><h3>Standard listing</h3><p class="price">$0</p><ul class="feature-list"><li>Batch editorial review (4–8 weeks queue)</li><li>Standard profile template if approved</li><li>No inclusion or timeline guarantee</li></ul><a class="btn" style="background:var(--text);" href="/submit-tool/" data-commercial-action="tool_submission" data-offer="free_queue">Submit for free</a></div>
-      <div class="price-card featured"><p class="eyebrow">Most popular</p><h3>Fast-Track listing</h3><p class="price">$49 <small>/ one-time</small></p><ul class="feature-list"><li>Priority review &amp; listing within 48 hours</li><li>Standard profile template using your submitted fields</li><li>Permanent directory inclusion (subject to editorial fit)</li><li>No custom article writing or ongoing reports</li></ul><a class="btn" href="${fastTrackHref}"${FAST_TRACK_URL ? ' target="_blank" rel="noopener"' : ''} data-commercial-action="vendor_offer" data-offer="fast_track_49">Get Fast-Track ($49)</a></div>
-      <div class="price-card"><p class="eyebrow">30-day visibility</p><h3>Featured placement</h3><p class="price">$149 <small>/ 30 days</small></p><ul class="feature-list"><li>Includes Fast-Track listing</li><li>Labeled Sponsored badge at top of category &amp; directory</li><li>Auto-expires after 30 days (no renewal)</li><li>No custom reporting or traffic guarantees</li></ul><a class="btn" href="${featuredHref}"${FEATURED_URL ? ' target="_blank" rel="noopener"' : ''} data-commercial-action="vendor_offer" data-offer="featured_149_30_days">Book Featured ($149)</a></div>
+      <div class="price-card"><p class="eyebrow">Free Queue</p><h3>Standard listing</h3><p class="price">$0</p><ul class="feature-list"><li>Batch review (6–12 weeks queue, limit 1 per email)</li><li>Standard nofollow directory link if approved</li><li>No inclusion or timeline guarantee</li></ul><a class="btn" style="background:var(--text);" href="/submit-tool/" data-commercial-action="tool_submission" data-offer="free_queue">Submit for free</a></div>
+      <div class="price-card featured"><p class="eyebrow">Most popular</p><h3>Fast-Track listing</h3><p class="price">$29 <small>/ one-time</small></p><ul class="feature-list"><li>Priority review &amp; listing within 48 hours</li><li>Direct standard directory link (no nofollow)</li><li>Permanent directory inclusion (subject to editorial fit)</li><li>No custom article writing or ongoing reports</li></ul><a class="btn" href="${fastTrackHref}"${FAST_TRACK_URL ? ' target="_blank" rel="noopener"' : ''} data-commercial-action="vendor_offer" data-offer="fast_track_29">Get Fast-Track ($29)</a></div>
+      <div class="price-card"><p class="eyebrow">30-day visibility</p><h3>Featured placement</h3><p class="price">$99 <small>/ 30 days</small></p><ul class="feature-list"><li>Includes Fast-Track listing</li><li>Labeled Sponsored badge at top of category &amp; directory</li><li>Auto-expires after 30 days (no renewal)</li><li>No custom reporting or traffic guarantees</li></ul><a class="btn" href="${featuredHref}"${FEATURED_URL ? ' target="_blank" rel="noopener"' : ''} data-commercial-action="vendor_offer" data-offer="featured_99_30_days">Book Featured ($99)</a></div>
     </div>
     <p class="trust-note"><strong>No performance guarantees:</strong> We do not guarantee impressions, clicks, leads, conversions, SEO rankings, backlink value, or positive reviews. Listings that do not fit finance AI workflows are refunded/declined. Basic factual corrections remain free.</p>
   </div>
@@ -574,7 +588,7 @@ const vendorPricingBody = `<div class="commercial-hero"><div class="wrap">
 
 out('pricing/index.html', layout({
   title: `Pricing — Directory Listings & Sponsorships | ${SITE.name}`,
-  desc: 'Transparent pricing for FintechAI Directory: $0 free queued listing, $49 one-time Fast-Track listing, and $149 30-day Featured placement.',
+  desc: 'Transparent pricing for FintechAI Directory: $0 free queued listing, $29 one-time Fast-Track listing, and $99 30-day Featured placement.',
   canonical: `${SITE.domain}/pricing/`,
   schema: { '@context': 'https://schema.org', '@type': 'Service', name: 'FintechAI Directory standardized listings', provider: { '@type': 'Organization', name: SITE.name }, areaServed: 'Worldwide' },
   body: vendorPricingBody,
@@ -588,19 +602,21 @@ out('for-vendors/index.html', layout({
   body: vendorPricingBody,
 }));
 
-// Free submission funnel
+// Submission funnel (lead with Fast-Track $29 / Featured $99; demote Free Queue)
 out('submit-tool/index.html', layout({
   title: `Submit or Claim a Fintech AI Tool | ${SITE.name}`,
-  desc: 'Submit a fintech AI product for free queued review or fast-track listing.',
+  desc: 'Fast-Track your fintech AI product in 48 hours ($29) or join the free review queue.',
   canonical: `${SITE.domain}/submit-tool/`,
   body: `<div class="wrap"><div class="section" style="max-width:760px;">
-    <p class="eyebrow">Directory submission</p><h2 style="font-size:28px;">Submit or claim a fintech AI tool</h2>
-    <p style="color:var(--text2);margin:12px 0 22px;">Free submissions are reviewed in batches (typically 4–8 weeks) with no guarantee of inclusion or timeline. Need faster turnaround? See our <a href="/for-vendors/">$49 Fast-Track option</a>.</p>
-    <div class="card"><h3>Required product details</h3><ul class="feature-list"><li>Product name and official URL</li><li>Category and pricing model</li><li>One-sentence factual description</li><li>Target finance users</li><li>Company email (required for claiming an existing listing)</li></ul>
+    <p class="eyebrow">Directory submission</p><h2 style="font-size:28px;">Submit or feature a fintech AI tool</h2>
+    <p style="color:var(--text2);margin:12px 0 22px;">Go live within 48 hours with a direct standard directory link via <b>Fast-Track ($29 one-time)</b>, or book a 30-day <b>Featured placement ($99)</b>.</p>
+    <div class="card" style="border:2px solid var(--accent);"><h3>Fast-Track &amp; Featured options</h3><ul class="feature-list"><li><b>Fast-Track ($29 one-time):</b> 48-hour priority review, standard profile, direct link (no <code>nofollow</code>)</li><li><b>Featured ($99 / 30 days):</b> Includes Fast-Track + labeled Sponsored top placement (auto-expires)</li><li>Non-fitting submissions are declined and refunded; no traffic or SEO guarantees</li></ul>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
-      <a class="btn" style="background:var(--text);" href="https://tally.so/r/jex7qY" target="_blank" rel="noopener" data-commercial-action="tool_submission" data-offer="free_editorial">Submit free via Tally (4–8 week queue)</a>
-      <a class="btn" href="/for-vendors/" data-commercial-action="view_vendor_offers" data-offer="submit_page_fast_track">Fast-Track in 48h ($49) →</a>
-    </div></div>
+      <a class="btn" href="${fastTrackHref}"${FAST_TRACK_URL ? ' target="_blank" rel="noopener"' : ''} data-commercial-action="vendor_offer" data-offer="submit_page_fast_track_29">Fast-Track in 48h ($29) →</a>
+      <a class="btn secondary" href="/pricing/" data-commercial-action="view_vendor_offers" data-offer="submit_page_pricing">Compare all plans ($0 / $29 / $99)</a>
+    </div>
+    <p style="font-size:12.5px;color:var(--text2);margin-top:16px;">Not in a rush? <a href="https://tally.so/r/jex7qY" target="_blank" rel="noopener" style="color:var(--text2);text-decoration:underline;" data-commercial-action="tool_submission" data-offer="free_editorial">Join the free review queue</a> (6–12 weeks batch review, <code>nofollow</code> link, limit 1 free submission per email, no inclusion guarantee).</p>
+    </div>
     <p class="trust-note">Submitting does not guarantee inclusion, placement, traffic, or a positive review.</p>
   </div></div>`,
 }));
@@ -651,7 +667,7 @@ out('terms/index.html', layout({
     <h3 style="margin:20px 0 8px;">1. Informational Purpose</h3>
     <p style="color:var(--text2);">Content on ${SITE.name} is provided for general product discovery and informational purposes only. It does not constitute financial, investment, tax, or legal advice.</p>
     <h3 style="margin:20px 0 8px;">2. Paid Directory Listings</h3>
-    <p style="color:var(--text2);">Fast-Track ($49 one-time) and Featured ($149 / 30 days) options cover priority directory processing or a labeled Sponsored placement slot only. We do not guarantee traffic, clicks, leads, conversions, SEO rankings, or positive reviews.</p>
+    <p style="color:var(--text2);">Fast-Track ($29 one-time) and Featured ($99 / 30 days) options cover priority directory processing or a labeled Sponsored placement slot only. We do not guarantee traffic, clicks, leads, conversions, SEO rankings, or positive reviews.</p>
     <h3 style="margin:20px 0 8px;">3. Refund Policy</h3>
     <p style="color:var(--text2);">If a submitted product does not fit finance AI workflows and is declined prior to publication, we issue a full refund. Once a Fast-Track listing is published or a 30-day Featured placement is activated, fees are non-refundable.</p>
     <h3 style="margin:20px 0 8px;">4. Breach, Suspension &amp; Termination</h3>

@@ -3,19 +3,20 @@
  * Import Tally.so CSV exports into data/tools.csv (and optionally data/partners.json).
  *
  * Usage:
- *   node scripts/import-tally.js <path-to-tally.csv> [--featured] [--days 30]
+ *   node scripts/import-tally.js <path-to-tally.csv> [--fast-track] [--featured] [--days 30]
  */
 const fs = require('fs');
 const path = require('path');
 
 const args = process.argv.slice(2);
 const csvInput = args.find(a => !a.startsWith('--'));
+const isFastTrack = args.includes('--fast-track');
 const isFeatured = args.includes('--featured');
 const daysIdx = args.indexOf('--days');
 const days = daysIdx !== -1 && args[daysIdx + 1] ? parseInt(args[daysIdx + 1], 10) || 30 : 30;
 
 if (!csvInput) {
-  console.error('Usage: node scripts/import-tally.js <path-to-tally.csv> [--featured] [--days 30]');
+  console.error('Usage: node scripts/import-tally.js <path-to-tally.csv> [--fast-track] [--featured] [--days 30]');
   process.exit(1);
 }
 
@@ -137,7 +138,7 @@ for (const r of tallyRows.slice(1)) {
   const pricing = colPricing !== -1 && r[colPricing] ? r[colPricing].trim() : 'Paid';
   const desc = (r[colDesc] || '').trim();
   const users = colUsers !== -1 && r[colUsers] ? r[colUsers].trim() : 'Finance teams';
-  const verifyStatus = isFeatured ? `verified_${today}` : 'pending';
+  const verifyStatus = (isFeatured || isFastTrack) ? `verified_${today}` : 'pending';
 
   toAppend.push([name, url, category, pricing, desc, users, verifyStatus].map(csvCell).join(','));
   existingSlugs.add(slug);
@@ -153,6 +154,14 @@ for (const r of tallyRows.slice(1)) {
       expires_at: expiresDate,
       disclosure: 'Sponsored placement. Editorial inclusion remains independent.',
     };
+  } else if (isFastTrack) {
+    partners[slug] = {
+      status: 'active',
+      relationship: 'fast_track',
+      destination_url: url,
+      dofollow: true,
+      featured: false,
+    };
   }
 }
 
@@ -160,7 +169,7 @@ if (toAppend.length > 0) {
   const current = fs.readFileSync(toolsCsvPath, 'utf8');
   const prefix = current.endsWith('\n') ? '' : '\n';
   fs.writeFileSync(toolsCsvPath, current + prefix + toAppend.join('\n') + '\n');
-  if (isFeatured) {
+  if (isFeatured || isFastTrack) {
     fs.writeFileSync(partnersJsonPath, JSON.stringify(partners, null, 2) + '\n');
   }
 }
